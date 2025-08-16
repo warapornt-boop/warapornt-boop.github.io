@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>เครื่องคิดเลข</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #e3f2fd;
+            min-height: 100vh;
+        }
+        .calculator {
+            background: #ffffffcc;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            padding: 2rem;
+            max-width: 350px;
+            margin: 60px auto;
+        }
+        .display {
+            background: #bbdefb;
+            border-radius: 10px;
+            font-size: 2rem;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1rem;
+            text-align: right;
+            min-height: 50px;
+            color: #1565c0;
+            letter-spacing: 1px;
+        }
+        .btn-calc {
+            font-size: 1.3rem;
+            border-radius: 10px;
+            margin: 0.2rem;
+            min-width: 60px;
+            min-height: 50px;
+        }
+        .btn-operator {
+            background: #90caf9;
+            color: #0d47a1;
+        }
+        .btn-equal {
+            background: #42a5f5;
+            color: #fff;
+        }
+        .btn-clear {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator shadow-lg">
+        <div id="display" class="display">0</div>
+        <div class="row g-2">
+            <div class="col-3"><button class="btn btn-calc btn-clear w-100" onclick="clearDisplay()">C</button></div>
+            <div class="col-3"><button class="btn btn-calc btn-operator w-100" onclick="inputOperator('/')">÷</button></div>
+            <div class="col-3"><button class="btn btn-calc btn-operator w-100" onclick="inputOperator('*')">×</button></div>
+            <div class="col-3"><button class="btn btn-calc btn-operator w-100" onclick="inputOperator('-')">−</button></div>
+        </div>
+        <div class="row g-2 mt-2">
+            <div class="col-3"><button class="btn btn-calc w-100" onclick="inputNumber('7')">7</button></div>
+            <div class="col-3"><button class="btn btn-calc w-100" onclick="inputNumber('8')">8</button></div>
+            <div class="col-3"><button class="btn btn-calc w-100" onclick="inputNumber('9')">9</button></div>
+            <div class="col-3"><button class="btn btn-calc btn-operator w-100" onclick="inputOperator('+')">+</button></div>
+        </div>
+        <div class="row g-2 mt-2">
+            <div class="col-3"><button class="btn btn-calc w-100" onclick="inputNumber('4')">4</button></div>
+            <div class="col-3"><button class="btn btn-calc w-100" onclick="inputNumber('5')">5</button></div>
+            <div class="col-3"><button class="btn btn-calc w-100" onclick="inputNumber('6')">6</button></div>
+            <div class="col-3" rowspan="2"></div>
+        </div>
+        <div class="row g-2 mt-2">
+            <div class="col-3"><button class="btn btn-calc w-100" onclick="inputNumber('1')">1</button></div>
+            <div class="col-3"><button class="btn btn-calc w-100" onclick="inputNumber('2')">2</button></div>
+            <div class="col-3"><button class="btn btn-calc w-100" onclick="inputNumber('3')">3</button></div>
+            <div class="col-3" rowspan="2"></div>
+        </div>
+        <div class="row g-2 mt-2">
+            <div class="col-6"><button class="btn btn-calc w-100" onclick="inputNumber('0')">0</button></div>
+            <div class="col-3"><button class="btn btn-calc w-100" onclick="inputDot()">.</button></div>
+            <div class="col-3"><button class="btn btn-calc btn-equal w-100" onclick="calculateResult()">=</button></div>
+        </div>
+    </div>
+    <script>
+        let display = document.getElementById('display');
+        let currentInput = '0';
+        let operator = '';
+        let operand = null;
+        let resetNext = false;
+
+        function updateDisplay() {
+            display.textContent = currentInput;
+        }
+
+        function inputNumber(num) {
+            if (resetNext) {
+                currentInput = num;
+                resetNext = false;
+            } else {
+                if (currentInput === '0') {
+                    currentInput = num;
+                } else {
+                    currentInput += num;
+                }
+            }
+            updateDisplay();
+        }
+
+        function inputDot() {
+            if (resetNext) {
+                currentInput = '0.';
+                resetNext = false;
+            } else if (!currentInput.includes('.')) {
+                currentInput += '.';
+            }
+            updateDisplay();
+        }
+
+        function inputOperator(op) {
+            if (operator && !resetNext) {
+                calculateResult();
+            }
+            operand = parseFloat(currentInput);
+            operator = op;
+            resetNext = true;
+        }
+
+        function calculateResult() {
+            if (!operator) return;
+            let secondOperand = parseFloat(currentInput);
+            let result = 0;
+            switch (operator) {
+                case '+': result = operand + secondOperand; break;
+                case '-': result = operand - secondOperand; break;
+                case '*': result = operand * secondOperand; break;
+                case '/': result = secondOperand !== 0 ? operand / secondOperand : 'Error'; break;
+            }
+            currentInput = result.toString();
+            operator = '';
+            operand = null;
+            resetNext = true;
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            operator = '';
+            operand = null;
+            resetNext = false;
+            updateDisplay();
+        }
+    </script>
+</body>
+</html>
+
+
+<!-- เพิ่มไอคอนน่ารักด้านบนเครื่องคิดเลข -->
+<div style="text-align:center; margin-top:-40px;">
+    <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f497.png" alt="Cute Heart" width="60" height="60">
+</div>
+<style>
+    body {
+        background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+    }
+    .calculator {
+        background: #fff0f6cc;
+        border-radius: 24px;
+        box-shadow: 0 8px 32px 0 rgba(233, 30, 99, 0.15);
+        border: 2px solid #f8bbd0;
+    }
+    .display {
+        background: #f8bbd0;
+        color: #ad1457;
+        border: 2px solid #f06292;
+    }
+    .btn-calc {
+        background: #fce4ec;
+        color: #ad1457;
+        border: 1.5px solid #f8bbd0;
+        transition: background 0.2s, color 0.2s;
+    }
+    .btn-calc:active, .btn-calc:focus {
+        background: #f8bbd0;
+        color: #fff;
+    }
+    .btn-operator {
+        background: #f06292;
+        color: #fff;
+        border: 1.5px solid #ec407a;
+    }
+    .btn-equal {
+        background: linear-gradient(90deg, #f06292 0%, #f8bbd0 100%);
+        color: #fff;
+        border: 1.5px solid #ec407a;
+        font-weight: bold;
+    }
+    .btn-clear {
+        background: #fff0f6;
+        color: #d81b60;
+        border: 1.5px solid #f8bbd0;
+    }
+    .btn-calc:hover, .btn-operator:hover, .btn-equal:hover, .btn-clear:hover {
+        filter: brightness(0.95);
+        box-shadow: 0 2px 8px 0 rgba(233, 30, 99, 0.08);
+    }
+</style>
+
+
+<script>
+// เปลี่ยนปุ่มเป็นหัวใจและใส่สัญลักษณ์
+document.addEventListener('DOMContentLoaded', function() {
+    const btnMap = {
+        'C': '💔', '/': '💖', '*': '💞', '-': '💓', '+': '💗', '=': '💝',
+        '0': '0️⃣', '1': '1️⃣', '2': '2️⃣', '3': '3️⃣', '4': '4️⃣',
+        '5': '5️⃣', '6': '6️⃣', '7': '7️⃣', '8': '8️⃣', '9': '9️⃣', '.': '❤️'
+    };
+    document.querySelectorAll('.btn-calc, .btn-operator, .btn-equal, .btn-clear').forEach(btn => {
+        let txt = btn.textContent.trim();
+        if (btnMap[txt]) {
+            btn.innerHTML = `<span style="font-size:1.5em;">${btnMap[txt]}</span><br><small>${txt}</small>`;
+        }
+    });
+});
+</script>
+
+
+
+<!-- เพิ่มปุ่มเปอร์เซ็นต์ (%) -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // เพิ่มปุ่ม % ในแถวแรก (หลังปุ่ม C)
+    const row = document.querySelectorAll('.row.g-2')[0];
+    const percentBtn = document.createElement('div');
+    percentBtn.className = 'col-3';
+    percentBtn.innerHTML = `<button class="btn btn-calc btn-operator w-100" onclick="inputPercent()">%</button>`;
+    row.insertBefore(percentBtn, row.children[1]);
+    
+    // ปรับขนาดปุ่มในแถวแรกให้เหมาะสม (เหลือ 5 ปุ่ม)
+    if (row.children.length > 5) {
+        row.removeChild(row.lastElementChild);
+    }
+});
+
+// ฟังก์ชันคำนวณเปอร์เซ็นต์
+function inputPercent() {
+    let value = parseFloat(currentInput);
+    if (!isNaN(value)) {
+        currentInput = (value / 100).toString();
+        updateDisplay();
+        resetNext = true;
+    }
+}
+</script>
+
+
+
+
+<!-- ลบไอคอนและสคริปต์ที่เกี่ยวข้องกับไอคอนออกแล้ว (ดูโค้ดด้านบน) -->
+<!-- ไม่ต้องเพิ่มอะไรตรงนี้ -->
